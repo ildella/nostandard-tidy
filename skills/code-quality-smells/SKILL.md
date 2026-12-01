@@ -38,6 +38,16 @@ two stored values representing the same fact can contradict each other (`isEmpty
 
 *Solution*: Store canonical facts and derive everything else. If denormalization is necessary, define one explicit owner for consistency, updates and invalidation.
 
+## Duplicated derivation
+
+the same identity, value or state is computed in more than one place, or the
+same transformation is applied twice to the same data in one flow. Agreement
+today ("same inputs, same output", "idempotent") is not a defence: the next
+edit to one call site diverges silently, and no stage owns the shape.
+
+*Solution*: One computation point in the stage that owns the fact; consumers
+receive the result. Normalise or map once per flow.
+
 ## Hidden decomposition
 
 many private helpers chained in one method (f1 calls f2 calls f3), or a private helper shorter than its own signature. Both mean the decomposition costs more than the code it hides.
