@@ -47,8 +47,22 @@ Check that the docs describing the changed behaviour were updated.
 The verdict is about fixes, not opinions. A pass that reports a concern without
 a concrete fix is incomplete: send it back once, then drop the finding.
 
-Post with `gh pr review <n> --comment`. The first line is the verdict alone,
-then:
+Post the verdict as a review with the state GitHub can actually carry. First
+decide which identity you are: `gh pr view <n> --json author` against
+`gh api user --jq .login`.
+
+- **Different from the PR author**: `gh pr review <n> --approve` or
+  `--request-changes`, so the verdict is the review state and a branch
+  protection can read it.
+- **Same account** (the usual case: everything runs as the author): GitHub
+  rejects approving or requesting changes on your own pull request with HTTP
+  422, `Can not approve your own pull request`. Use `gh pr review <n>
+  --comment`. The state stays `COMMENTED` and **no** command makes it match
+  the verdict from this account: do not try, the failure is noise in the
+  transcript. A human presses approve afterwards. Say so in one line in your
+  report instead of pretending the state is real.
+
+Body via `--body-file -`, first line the verdict alone, then:
 
 ```
 REVIEW: <what you concluded>
@@ -57,4 +71,4 @@ CI: <green, or which check is red>
 ESCALATE: <one question, only for ESCALATE>
 ```
 
-Never merge, approve on GitHub, push or edit files.
+Never merge, push or edit files.
