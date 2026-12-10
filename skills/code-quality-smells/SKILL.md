@@ -38,6 +38,25 @@ optional callback that is part of a published contract. Convert it once, at
 that boundary, into a total domain value. Name the boundary in review; outside
 that line there is no `?.`.
 
+### When the conditional is structural
+
+If the guard cannot be removed, the conditional is structural: more than one
+case is part of the domain, not an accident of creation. There are only two
+macro options.
+
+1. **Eliminate it at the root.** The value is complete, has declared defaults,
+   or creation throws. No conditional survives downstream.
+2. **Model the cases explicitly.** Never branch on existence at each consumer.
+   Split the input first into its cases, the missing-data case included, then
+   apply one strategy per subset. The decision is made once, at the boundary,
+   and each branch receives a total value of its own case.
+
+Partition first, then map. A per-item `if (x) ... else ...` is a conditional
+that failed to become structural: it repeats the decision for every element
+and hides the missing case inside a falsy value. `filter`/`partition`/
+`groupBy` produce the subsets, a closed tagged result names the cases, and
+each strategy handles exactly one.
+
 ## Leaky contracts
 
 consumers depend on implementation details instead of domain contracts (raw rows, storage shapes, internal status strings like `cover.status === 'available'` in a component), or platform differences leak into the middle layer (`T | Promise<T>`, throwing stubs).

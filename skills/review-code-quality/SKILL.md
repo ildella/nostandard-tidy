@@ -30,6 +30,9 @@ behaviour, not the form.
   `x ?? fallback`, `typeof x === 'undefined'`, `x == null`). The fix is to
   make creation total, not to guard the consumer; a missing guard only where
   inputs are not controlled.
+- A conditional that survives is structural: the input must be split into its
+  cases (missing data included) up front, with one strategy per subset. A
+  per-item existence branch is a conditional that failed to become structural.
 - A written project rule broken in the diff.
 
 Judge the design, not only the behaviour. For a structural finding, name the
