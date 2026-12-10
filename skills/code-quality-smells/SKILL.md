@@ -20,6 +20,24 @@ failures, absence and valid results must remain distinguishable. Do not swallow 
 
 *Solution*: Convert raw storage/API states once, in the module that owns the schema, into a closed domain set. Fail fast unless the spec explicitly requires collecting or ignoring errors.
 
+## Schrödinger variables
+
+a value that may or may not exist at a point in the flow. Our code creates a
+variable in one of three ways only: complete, complete with declared defaults,
+or not at all (throw). After creation it is never indeterminate. So `x?.y`,
+`x ?? fallback`, `typeof x.prop === 'undefined'` and `x.prop == null` are not
+defensive hardening: they are evidence that creation is incomplete.
+
+*Solution*: trace the value back to where it is created, make that total, and
+delete the guard at the consumer. A `find`/`get`/`Map.get` that can miss
+returns a closed result or throws at the lookup site.
+
+Legitimate optional access exists only at a boundary the code does not own:
+parsed external JSON, env vars, DOM and browser APIs, a third-party SDK, an
+optional callback that is part of a published contract. Convert it once, at
+that boundary, into a total domain value. Name the boundary in review; outside
+that line there is no `?.`.
+
 ## Leaky contracts
 
 consumers depend on implementation details instead of domain contracts (raw rows, storage shapes, internal status strings like `cover.status === 'available'` in a component), or platform differences leak into the middle layer (`T | Promise<T>`, throwing stubs).

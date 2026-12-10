@@ -26,8 +26,10 @@ behaviour, not the form.
 - Hidden decomposition: private helpers chained f1 -> f2 -> f3, or a helper
   shorter than its signature. The decomposition costs more than the code it
   hides.
-- Defensive code against values the code itself produces; a missing guard only
-  where inputs are not controlled.
+- Defensive code against values the code itself produces (`x?.y`,
+  `x ?? fallback`, `typeof x === 'undefined'`, `x == null`). The fix is to
+  make creation total, not to guard the consumer; a missing guard only where
+  inputs are not controlled.
 - A written project rule broken in the diff.
 
 Judge the design, not only the behaviour. For a structural finding, name the
