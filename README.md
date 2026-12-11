@@ -41,7 +41,7 @@ npm install --save-dev nostandard-tidy fallow dependency-cruiser
 Install the **Agent** skill for an AI assistant (Claude, Gemini CLI, Cursor, …):
 
 ```sh
-npx skills add https://github.com/ildella/nostandard-tidy/tree/master/skills
+npx skills add https://github.com/ildella/nostandard-tidy/tree/master/skills -g -y
 ```
 
 This installs `nostandard-tidy`, `fallow`, `dependency-cruiser` and their **Agent** subfolders into `skills/`.

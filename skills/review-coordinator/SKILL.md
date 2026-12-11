@@ -31,6 +31,7 @@ A fresh start with your feedback is probably better.
 ## 3. Docs
 
 Check that the docs describing the changed behaviour were updated.
+If the docs keep growing or a single doc file seem too long, run a subagent with `documentation` skill only to check that.
 
 ## 4. Verdict
 
