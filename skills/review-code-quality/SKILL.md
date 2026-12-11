@@ -26,8 +26,13 @@ behaviour, not the form.
 - Hidden decomposition: private helpers chained f1 -> f2 -> f3, or a helper
   shorter than its signature. The decomposition costs more than the code it
   hides.
-- Defensive code against values the code itself produces; a missing guard only
-  where inputs are not controlled.
+- The smell is a check on a value being empty, or worse on one of its props
+  (`x?.y`, `x === undefined`, `typeof x.prop === 'undefined'`, `x == null`,
+  `if (!x)`). Two fixes: if creation is ours, make the value total and delete
+  the guard; if emptiness is real, design it in — an error is part of reality,
+  not an exception — by splitting the input into its cases first and applying
+  one strategy per subset. A per-item existence branch repeats the decision
+  and hides the missing case in a falsy value.
 - A written project rule broken in the diff.
 
 Judge the design, not only the behaviour. For a structural finding, name the

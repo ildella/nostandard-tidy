@@ -20,6 +20,42 @@ failures, absence and valid results must remain distinguishable. Do not swallow 
 
 *Solution*: Convert raw storage/API states once, in the module that owns the schema, into a closed domain set. Fail fast unless the spec explicitly requires collecting or ignoring errors.
 
+## Schrödinger variables
+
+the smell is a check on whether a variable is empty, or worse on whether one
+of its properties exists: `x === undefined`, `x == null`,
+`typeof x === 'undefined'`, `x?.prop`, `x.prop !== undefined`, `if (!x)`,
+`x ? x : …`. At that point the value may or may not exist, and the check hides
+where that started.
+
+There are two solution paths, and the choice depends on one fact: do we
+control its creation?
+
+1. **We control creation.** The value is created complete, complete with
+   declared defaults, or not at all (throw). After creation it is never
+   indeterminate. Trace it back to creation, make that total, delete the
+   guard.
+
+2. **It can truly be empty.** Then emptiness is part of the domain, not an
+   accident to be guarded. Design the flow with that reality:
+
+   > An error is part of reality, not an exception.
+
+   Split the input first into its cases, the missing-data case included, then
+   apply one strategy per subset. The conditional disappears because each
+   branch receives a total value of its own case, not a maybe.
+
+Partition first, then map. A per-item `if (x) ... else ...` repeats the
+decision for every element and hides the missing case inside a falsy value.
+`filter`/`partition`/`groupBy` produce the subsets, a closed tagged result
+names the cases, and each strategy handles exactly one.
+
+Legitimate optional access exists only at a boundary the code does not own:
+parsed external JSON, env vars, DOM and browser APIs, a third-party SDK, an
+optional callback that is part of a published contract. Convert it once, at
+that boundary, into a total domain value. Name the boundary in review; outside
+that line there is no `?.`.
+
 ## Leaky contracts
 
 consumers depend on implementation details instead of domain contracts (raw rows, storage shapes, internal status strings like `cover.status === 'available'` in a component), or platform differences leak into the middle layer (`T | Promise<T>`, throwing stubs).
