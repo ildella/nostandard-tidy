@@ -1,17 +1,21 @@
 {
   "kind": "health",
-  "schema_version": 13,
-  "version": "3.42.0",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "profile": "lean",
+  "version": "4.1.0",
   "summary": {
     "files_analyzed": 725,
     "functions_analyzed": 6192,
     "functions_above_threshold": 4,
     "max_cyclomatic_threshold": 20,
     "max_cognitive_threshold": 15,
+    "max_crap_threshold": 30.0,
+    "max_unit_size_threshold": 60,
     "average_maintainability": 90.2
   },
   "health_score": {
-    "formula_version": 3,
+    "formula_version": 5,
     "score": 98.1,
     "grade": "A",
     "penalties": {
@@ -35,5 +39,6 @@
       "observed": 0,
       "threshold_label": "error"
     }
-  }
+  },
+  "findings": []
 }

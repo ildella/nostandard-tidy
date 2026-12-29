@@ -4,10 +4,12 @@
   // Cache per checkout in .cache/, so .fallow/ stays free for project files.
   "cache": {"dir": ".cache/fallow"},
   "rules": {
-    "circular-dependencies": "error",
+    "circular-dependency": "error",
     "re-export-cycle": "error",
     "package-cycle": "error",
     "policy-violation": "error",
-    "boundary-violation": "off"
+    "boundary-violation": "off",
+    "boundary-coverage": "off",
+    "boundary-call-violation": "off"
   }
 }

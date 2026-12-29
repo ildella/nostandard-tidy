@@ -29,7 +29,7 @@ case "$1" in
       *" --css "*) cat "${FIXTURES}/styling.json" ;;
       *) cat "${FIXTURES}/health.json" ;;
     esac ;;
-  dupes) cat "${FIXTURES}/dupes.json" ;;
+  duplication) cat "${FIXTURES}/dupes.json" ;;
   architecture) cat "${FIXTURES}/architecture.json" ;;
   *) exit 2 ;;
 esac

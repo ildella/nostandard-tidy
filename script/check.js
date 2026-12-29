@@ -15,7 +15,7 @@ const fallowConfigs = [
 ]
 const EXPECTED_CACHE_DIR = '.cache/fallow'
 for (const config of fallowConfigs) {
-  const resolved = JSON.parse(execFileSync(bin('fallow'), ['config', '-c', config], {
+  const resolved = JSON.parse(execFileSync(bin('fallow'), ['config', 'show', '-c', config], {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'ignore'],
   }))

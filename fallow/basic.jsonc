@@ -7,32 +7,40 @@
   "ignoreExportsUsedInFile": true,
   "rules": {
     // unused code
-    "unused-files": "error",
-    "unused-exports": "error",
-    "unused-types": "error",
-    "unused-enum-members": "error",
-    "unused-class-members": "error",
-    "unused-store-members": "error",
-    "unused-load-data-keys": "error",
-    "duplicate-exports": "error",
+    "unused-file": "error",
+    "unused-export": "error",
+    "unused-type": "error",
+    "unused-enum-member": "error",
+    "unused-class-member": "error",
+    "unused-store-member": "error",
+    "unused-load-data-key": "error",
+    "duplicate-export": "error",
     // dependencies
-    "unused-dependencies": "error",
-    "unused-dev-dependencies": "error",
-    "unused-optional-dependencies": "error",
-    "unresolved-imports": "error",
-    "unlisted-dependencies": "error",
-    "type-only-dependencies": "error",
-    "test-only-dependencies": "error",
-    "dev-dependencies-in-production": "error",
-    "circular-dependencies": "error",
+    "unused-dependency": "error",
+    "unused-dev-dependency": "error",
+    "unused-optional-dependency": "error",
+    "unresolved-import": "error",
+    "unlisted-dependency": "error",
+    "type-only-dependency": "error",
+    "test-only-dependency": "error",
+    "dev-dependency-in-production": "error",
+    "circular-dependency": "error",
     "re-export-cycle": "error",
     // health
-    "complexity-cyclomatic": "error",
-    "complexity-cognitive": "error",
+    "high-cyclomatic-complexity": "error",
+    "high-cognitive-complexity": "error",
+    "high-crap-score": "error",
     // architecture: ownership via project rulePacks; layers live in depcruise
     "policy-violation": "error",
-    "boundary-violation": "off"
+    "boundary-violation": "off",
+    "boundary-coverage": "off",
+    "boundary-call-violation": "off",
+    // v4 lowered these defaults; keep them failing at error
+    "dynamic-segment-name-conflict": "error",
+    "route-collision": "error",
+    "misconfigured-dependency-override": "error",
+    "unresolved-catalog-reference": "error"
   },
   "health": {"maxCyclomatic": 20, "maxCognitive": 15, "maxUnitSize": 60},
-  "duplicates": {"threshold": 5, "minLines": 4}
+  "duplication": {"threshold": 5, "minLines": 4}
 }

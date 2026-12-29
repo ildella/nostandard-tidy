@@ -55,7 +55,7 @@ On a card, start from the files the card touches and filter with `--file` or a p
 The penalties line is a hint, not a category selector:
 
 - `complexity`, `p90_complexity` -> `fallow.complexity.raw --top N`
-- `unit_size` -> `fallow.score.raw`, function length (`complexity-file-lines` is off by design)
+- `unit_size` -> `fallow.score.raw`, function length (`long-file` reports only when `health.maxFileLines` is set)
 - `coupling` -> `fallow.score.raw`, file fan-in
 - `duplication` -> `fallow.duplication.raw --top N`
 - `dead_exports`, `dead_files`, `unused_deps` -> `fallow.debt`; remove, do not rewrite
@@ -90,7 +90,7 @@ A library folder is the one place where an unused export is not debt: it ships A
 
 ## Dependency-cruiser
 
-Dependency-cruiser owns import cycles and layer boundaries. Fallow keeps them `off` for that reason: do not re-enable them there, and do not duplicate a boundary rule in both tools. Upstream `architecture.tidy` sets `circular-dependencies` to `error`, so the project target turns it off; that is the one place the rule is lowered.
+Dependency-cruiser owns import cycles and layer boundaries. Fallow keeps them `off` for that reason: do not re-enable them there, and do not duplicate a boundary rule in both tools. Upstream `architecture.tidy` sets `circular-dependency` to `error`, so the project target turns it off; that is the one place the rule is lowered.
 
 - `yarn depcruise.basic` is the structural gate. It runs in the project check and in CI, separately from the fallow gate; keep both green.
 - `yarn depcruise.debt` (or if one wants, debt1, debt2...) are ratchets toward stricter layers, not gates. They fail by design while the codebase catches up: never wire them into the check or CI.

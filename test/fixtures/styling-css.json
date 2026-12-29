@@ -1,8 +1,49 @@
 {
   "kind": "health",
-  "schema_version": 13,
-  "version": "3.42.0",
-  "findings": [],
+  "protocol_version": 1,
+  "schema_version": 1,
+  "profile": "lean",
+  "version": "4.1.0",
+  "findings": [
+    {
+      "rule": "css-duplicate-block",
+      "finding_id": "f1:css-duplicate-block:1",
+      "severity": "warn",
+      "location": {
+        "path": "style.css",
+        "line": 1
+      },
+      "actions": [],
+      "details": {
+        "code": "css-duplicate-block",
+        "sub_kind": "duplicate-declaration-block",
+        "path": "style.css",
+        "line": 1,
+        "value": "4-declaration block repeated 2 times",
+        "effective_severity": "warn",
+        "confidence": "high"
+      }
+    },
+    {
+      "rule": "css-selector-complexity",
+      "finding_id": "f1:css-selector-complexity:1",
+      "severity": "warn",
+      "location": {
+        "path": "style.css",
+        "line": 3
+      },
+      "actions": [],
+      "details": {
+        "code": "css-selector-complexity",
+        "sub_kind": "important-density",
+        "path": "style.css",
+        "line": 3,
+        "value": "2 !important declarations across 2 declarations",
+        "effective_severity": "warn",
+        "confidence": "high"
+      }
+    }
+  ],
   "styling_health": {
     "formula_version": 3,
     "score": 70.0,
@@ -17,26 +58,6 @@
     "confidence": "low",
     "confidence_reason": "graded from only 10 declarations across 1 stylesheet"
   },
-  "styling_findings": [
-    {
-      "code": "css-duplicate-block",
-      "sub_kind": "duplicate-declaration-block",
-      "path": "style.css",
-      "line": 1,
-      "value": "4-declaration block repeated 2 times",
-      "effective_severity": "warn",
-      "confidence": "high"
-    },
-    {
-      "code": "css-selector-complexity",
-      "sub_kind": "important-density",
-      "path": "style.css",
-      "line": 3,
-      "value": "2 !important declarations across 2 declarations",
-      "effective_severity": "warn",
-      "confidence": "high"
-    }
-  ],
   "gate_outcomes": {
     "health-findings": {
       "status": "pass",

@@ -5,16 +5,32 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
+const {deadKeys} = require('../lib/catalogs')
+
 const BIN = path.join(__dirname, '..', 'bin', 'tidy.js')
 const FALLOW_BIN = path.join(__dirname, '..', 'node_modules', '.bin')
 
 const BASELINE = {
-  kind: 'dead-code',
-  unused_files: [],
-  unused_exports: [],
-  unused_types: [],
-  unused_dependencies: [],
-  unused_dev_dependencies: [],
+  version: 4,
+  dead_code: {
+    settings: {
+      mode: 'dead-code',
+      production: false,
+      type_aware: false,
+      thresholds: {include_entry_exports: false},
+    },
+    analysis_identity: {
+      mode: 'syntactic',
+      semantic_schema_version: 1,
+      capabilities: [],
+      project_config_hash: '',
+      backend_family: '',
+      completeness: 'complete',
+      node_modules: 'missing',
+    },
+    identity: 'dc1',
+    ...Object.fromEntries(deadKeys.map((key) => [key, []])),
+  },
 }
 
 const project = (t) => {
@@ -25,7 +41,7 @@ const project = (t) => {
   fs.writeFileSync(path.join(root, 'index.js'), 'export const a = 1\n')
   fs.writeFileSync(
     path.join(root, 'quality', 'fallow', 'gate.jsonc'),
-    '{"entry": ["index.js"], "duplicates": {"threshold": 5, "minLines": 4}}',
+    '{"entry": ["index.js"], "duplication": {"threshold": 5, "minLines": 4}, "rules": {"unused-file": "error"}}',
   )
   fs.writeFileSync(
     path.join(root, 'quality', 'fallow', 'debt.dead-code.json'),

@@ -1,12 +1,15 @@
 {
   "kind": "dead-code",
+  "protocol_version": 1,
+  "schema_version": 1,
   "profile": "lean",
-  "schema_version": 10,
-  "version": "3.42.0",
-  "total_issues": 1,
+  "version": "4.1.0",
+  "total_findings": 1,
   "summary": {
-    "total_issues": 1,
-    "unused_exports": 1
+    "total_findings": 1,
+    "by_rule": {
+      "unused-export": 1
+    }
   },
   "baseline": {
     "entries": 0,
@@ -31,16 +34,26 @@
       "threshold_label": "error"
     }
   },
-  "unused_exports": [
+  "findings": [
     {
-      "path": "lib/a.js",
-      "export_name": "unusedThing",
-      "is_type_only": false,
-      "line": 1,
-      "col": 13,
-      "is_re_export": false,
+      "rule": "unused-export",
       "finding_id": "dc1:unused-export:5cfacebfbffdcd2e",
-      "effective_severity": "error"
+      "severity": "error",
+      "location": {
+        "path": "lib/a.js",
+        "line": 1,
+        "col": 13
+      },
+      "actions": [],
+      "details": {
+        "path": "lib/a.js",
+        "export_name": "unusedThing",
+        "is_type_only": false,
+        "line": 1,
+        "col": 13,
+        "is_re_export": false,
+        "effective_severity": "error"
+      }
     }
   ]
 }

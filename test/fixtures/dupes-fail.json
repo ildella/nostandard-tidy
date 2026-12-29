@@ -1,7 +1,14 @@
 {
-  "kind": "dupes",
-  "schema_version": 10,
-  "version": "3.42.0",
+  "kind": "duplication",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "version": "4.1.0",
+  "summary": {
+    "by_rule": {
+      "code-duplication": 1
+    },
+    "total_findings": 1
+  },
   "stats": {
     "total_files": 474,
     "files_with_clones": 0,
@@ -12,6 +19,7 @@
     "clone_instances": 18,
     "duplication_percentage": 7.2
   },
+  "findings": [],
   "gate_outcomes": {
     "duplication-threshold": {
       "status": "fail",

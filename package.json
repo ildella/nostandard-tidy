@@ -1,6 +1,6 @@
 {
   "name": "nostandard-tidy",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "Shared base configs for fallow and dependency-cruiser that keep codebase structure tidy.",
   "license": "MIT",
   "author": "Daniele Dellafiore",
@@ -43,7 +43,7 @@
   },
   "peerDependencies": {
     "dependency-cruiser": "^18.7.0",
-    "fallow": "^3.42.0"
+    "fallow": "^4.0.0"
   },
   "scripts": {
     "test": "node --test test/*.test.js",
@@ -51,10 +51,10 @@
     "audit.prod": "npm audit --omit=dev --audit-level=moderate"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
-    "dependency-cruiser": "18.9.0",
-    "fallow": "3.51.0"
+    "dependency-cruiser": "18.9.1",
+    "fallow": "4.1.0"
   }
 }

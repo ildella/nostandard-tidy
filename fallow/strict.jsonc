@@ -5,9 +5,8 @@
   "rules": {
     "prop-drilling": "error",
     "thin-wrapper": "error",
-    "private-type-leaks": "error",
-    "require-suppression-reason": "error"
+    "private-type-leak": "error",
+    "missing-suppression-reason": "error"
   },
-  "health": {"maxCyclomatic": 8},
-  "duplicates": {"mode": "strict"}
+  "health": {"maxCyclomatic": 8}
 }

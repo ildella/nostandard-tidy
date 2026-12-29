@@ -4,8 +4,8 @@
   // Cache per checkout in .cache/, so .fallow/ stays free for project files.
   "cache": {"dir": ".cache/fallow"},
   "rules": {
-    "complexity-cyclomatic": "error",
-    "complexity-cognitive": "error"
+    "high-cyclomatic-complexity": "error",
+    "high-cognitive-complexity": "error"
   },
   "health": {"maxCyclomatic": 8, "maxCognitive": 8}
 }

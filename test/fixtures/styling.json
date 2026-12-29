@@ -1,7 +1,9 @@
 {
   "kind": "health",
-  "schema_version": 13,
-  "version": "3.42.0",
+  "protocol_version": 1,
+  "schema_version": 1,
+  "profile": "lean",
+  "version": "4.1.0",
   "findings": [],
   "gate_outcomes": {
     "health-findings": {
